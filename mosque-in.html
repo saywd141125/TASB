@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دعاء دخول المسجد</title>
+
+<style>
+*{box-sizing:border-box;transition:0.3s}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+      linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+      url("https://i.imgur.com/0XKzn5C.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+body.dark{
+    background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+      url("https://i.imgur.com/0XKzn5C.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:#e0e0e0;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    width:95%;
+    max-width:480px;
+    padding:26px;
+    border-radius:30px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+body.dark .card{
+    background:rgba(18,18,18,0.95);
+    color:#e0e0e0;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.top button{
+    border:none;
+    border-radius:14px;
+    padding:8px 14px;
+    font-size:15px;
+    background:#2e7d32;
+    color:#fff;
+    cursor:pointer;
+}
+
+.toggle{
+    font-size:22px;
+    cursor:pointer;
+}
+
+.title{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#1b5e20;
+    margin-bottom:16px;
+}
+
+body.dark .title{color:#81c784}
+
+.dua-box{
+    background:rgba(0,0,0,0.05);
+    padding:22px;
+    border-radius:22px;
+    line-height:2.2;
+    font-size:var(--fontSize,18px);
+    text-align:center;
+}
+
+body.dark .dua-box{
+    background:rgba(255,255,255,0.08);
+}
+
+.controls{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+}
+
+.controls button{
+    flex:1;
+    padding:12px;
+    font-size:18px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#1b5e20,#43a047);
+    color:#fff;
+    cursor:pointer;
+}
+
+.controls button:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body class="light">
+
+<div class="card">
+
+    <div class="top">
+        <button onclick="goBack()">⬅️ للقائمة</button>
+        <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+
+    <div class="title">دعاء دخول المسجد</div>
+
+    <div class="dua-box">
+اللّهُمَّ افْتَحْ لي أَبْوابَ رَحْمَتِكَ 🤍  
+
+اللّهُمَّ اجْعَلْ لي في قَلْبي نورًا،  
+وفي لِساني نورًا،  
+وفي سَمْعي نورًا،  
+وفي بَصَري نورًا،  
+ومن فَوْقي نورًا،  
+ومن تَحْتي نورًا،  
+وعن يَميني نورًا،  
+وعن شِمالي نورًا،  
+وأمامِي نورًا،  
+وخَلْفي نورًا،  
+واجْعَلْ لي نورًا 🌙
+    </div>
+
+    <div class="controls">
+        <button onclick="changeFont(1)">A+</button>
+        <button onclick="changeFont(-1)">A-</button>
+    </div>
+
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+function toggleMode(){
+    mode = mode === "light" ? "dark" : "light";
+    document.body.className = mode;
+    localStorage.setItem("mode",mode);
+    updateIcon();
+}
+
+function updateIcon(){
+    document.querySelector(".toggle").innerText =
+        mode === "light" ? "🌙" : "☀️";
+}
+
+// التحكم في الخط
+let fontSize = parseInt(localStorage.getItem("fontSize")) || 18;
+document.documentElement.style.setProperty("--fontSize",fontSize+"px");
+
+function changeFont(val){
+    fontSize += val;
+    if(fontSize < 14) fontSize = 14;
+    if(fontSize > 30) fontSize = 30;
+    document.documentElement.style.setProperty("--fontSize",fontSize+"px");
+    localStorage.setItem("fontSize",fontSize);
+}
+
+// زر الرجوع
+function goBack(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

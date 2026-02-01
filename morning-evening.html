@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>أذكار الصباح والمساء</title>
+
+<!-- خط جميل -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Amiri', serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#e0f7fa,#80deea);
+}
+
+body.dark { 
+  background: linear-gradient(135deg,#0f2027,#203a43); 
+  color:#e0e0e0; 
+}
+
+.card {
+  background:#ffffff;
+  width:95%;
+  max-width:500px;
+  padding:30px;
+  border-radius:30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
+}
+
+body.dark .card { background:#121212; }
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.title {
+  font-size:28px;
+  font-weight:bold;
+  text-align:center;
+  color:#00796b;
+}
+
+body.dark .title { color:#4db6ac; }
+
+.toggle {
+  font-size:24px;
+  cursor:pointer;
+}
+
+.dua-box {
+  background: rgba(0,0,0,0.05);
+  padding:20px;
+  border-radius:20px;
+  line-height:2.2;
+  font-size:20px;
+  max-height:65vh;
+  overflow-y:auto;
+  position:relative;
+}
+
+body.dark .dua-box { background: rgba(255,255,255,0.07); }
+
+.dua-section {
+  margin-bottom:25px;
+}
+
+.dua-section h3 {
+  font-size:22px;
+  margin-bottom:12px;
+  color:#00796b;
+  border-bottom:2px solid #00796b;
+  display:inline-block;
+  padding-bottom:3px;
+}
+
+body.dark .dua-section h3 { color:#4db6ac; border-color:#4db6ac; }
+
+.dua-box p {
+  margin:8px 0;
+  text-align:justify;
+}
+
+.dua-box p span {
+  background:#00796b;
+  color:#fff;
+  border-radius:50%;
+  width:28px;
+  height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  margin-left:8px;
+  font-size:16px;
+}
+
+.back-btn {
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:none;
+  border-radius:20px;
+  background: #004d40;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.back-btn:hover {
+  background:#00796b;
+  transform: translateY(-2px);
+}
+
+/* Scrollbar */
+.dua-box::-webkit-scrollbar {
+  width:8px;
+}
+.dua-box::-webkit-scrollbar-thumb {
+  background:#00796b;
+  border-radius:8px;
+}
+body.dark .dua-box::-webkit-scrollbar-thumb { background:#4db6ac; }
+
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+
+  <div class="top">
+    <div class="title">🌅 أذكار الصباح والمساء</div>
+    <div class="toggle" onclick="toggleMode()">🌙</div>
+  </div>
+
+  <div class="dua-box">
+    <div class="dua-section">
+      <h3>أذكار الصباح</h3>
+      <p><span>1</span> أَصْبَحْنا وَأَصْبَحَ المُلْكُ للهِ ...</p>
+      <p><span>2</span> سُبْحانَ اللهِ وَبِحَمْدِهِ ...</p>
+      <p><span>3</span> اللّهُـمَّ أَنْتَ رَبِّي لا إله إلاّ أَنْتَ ...</p>
+    </div>
+
+    <div class="dua-section">
+      <h3>أذكار المساء</h3>
+      <p><span>1</span> أَمْسَيْنا وَأَمْسَى المُلْكُ للهِ ...</p>
+      <p><span>2</span> سُبْحانَ اللهِ وَبِحَمْدِهِ ...</p>
+      <p><span>3</span> اللّهُـمَّ إِنِّي أَمسَيْتُ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ ...</p>
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="goBack()">⬅️ العودة للقائمة</button>
+
+</div>
+
+<script>
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+
+function toggleMode(){
+  mode = mode==='light'?'dark':'light';
+  document.body.className = mode;
+  localStorage.setItem("mode",mode);
+  document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️';
+}
+
+function goBack(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
